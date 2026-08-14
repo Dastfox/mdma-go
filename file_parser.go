@@ -14,11 +14,11 @@ var (
 		`(string\[\]|number\[\]|object\[\]|string|number|boolean|object)` +
 		`\s*(?:=\s*(.+))?$`)
 	// Simple, single-line header: no modifiers, e.g. "<title>".
-	simpleHeaderRe = regexp.MustCompile(`^<([A-Za-z0-9][A-Za-z0-9-]*)>$`)
+	simpleHeaderRe = regexp.MustCompile(`^<([A-Za-z0-9_][A-Za-z0-9_-]*)>$`)
 	// Opening line of a multi-line header with modifiers: "<" alone, or "<name" with
 	// no closing '>' yet. The name may be inline here, or given on the next line.
-	openHeaderRe   = regexp.MustCompile(`^<\s*([A-Za-z0-9][A-Za-z0-9-]*)?\s*$`)
-	bareNameLineRe = regexp.MustCompile(`^([A-Za-z0-9][A-Za-z0-9-]*)$`)
+	openHeaderRe   = regexp.MustCompile(`^<\s*([A-Za-z0-9_][A-Za-z0-9_-]*)?\s*$`)
+	bareNameLineRe = regexp.MustCompile(`^([A-Za-z0-9_][A-Za-z0-9_-]*)$`)
 	closeHeaderRe  = regexp.MustCompile(`^>\s*$`)
 	multipleModRe  = regexp.MustCompile(`^multiple\s*:\s*([A-Za-z_][A-Za-z0-9_]*)\s+in\s+([A-Za-z_][A-Za-z0-9_]*)$`)
 	nameModRe      = regexp.MustCompile(`^name\s*:\s*(.+)$`)
